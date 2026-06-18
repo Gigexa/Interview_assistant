@@ -7,6 +7,7 @@ in order to listen to whatever is being casted to that device open WIN+R and run
 this opens sound control panel. once its open go to recordings section, choose CABLE OUTPUT and go to properties, go to listen and mark listen to this device, then choose where to cast it For example default audio.
 This way its a microphone technically and you can hear everything. (this catches all sounds, good for interviews on meet, zoom, etc.)
 
+edit the config file and add your details API KEY And POSITION. 
 once you are done with setup, run the script assistant.py
 
 You will need openAI api key for sure to perform requests and you will have to enter your position like role for example "Pyton Developer".
