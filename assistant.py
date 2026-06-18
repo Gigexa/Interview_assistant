@@ -6,6 +6,7 @@ import io
 from scipy.io.wavfile import write
 from openai import OpenAI
 import threading
+import traceback
 
 # ================= CONFIG =================
 DEVICE_ID = 14
@@ -14,13 +15,20 @@ SAMPLE_RATE = 48000
 SILENCE_THRESHOLD = 0.0015
 SILENCE_SECONDS = 1.0
 CHANNELS = 1
-API_KEY = input("Enter your OpenAI api key: ")
-POSITION = input("Enter your role: ")
+try:
+    with open('config.txt') as f:
+
+        data = f.readlines()
+        API_KEY = data[0].rstrip('\n').lstrip('apiKey-')
+        POSITION = data[1].rstrip('\n').lstrip("Position-")
+except FileNotFoundError:
+    print("Config file is not there. please create one.")
 
 # =========================================
-
-client = OpenAI(api_key=API_KEY)
-
+try:
+    client = OpenAI(api_key=API_KEY)
+except NameError:
+    print("API KEY MISSING please edit config file")
 audio_queue = queue.Queue()
 
 # ================= STATE CONTROL =================
