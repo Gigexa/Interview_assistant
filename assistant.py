@@ -34,7 +34,7 @@ audio_queue = queue.Queue()
 # ================= STATE CONTROL =================
 processing = False  # 🔒 locks input while AI is responding
 
-SYSTEM_PROMPT = SYSTEM_PROMPT = """
+SYSTEM_PROMPT = SYSTEM_PROMPT = f"""
 You are a {POSITION}.
 You are being interviewed. The user is the interviewer and will ask technical questions.
 
